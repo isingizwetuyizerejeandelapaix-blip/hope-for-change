@@ -1,6 +1,3 @@
-import { Description } from "@radix-ui/react-toast"
-import { title } from "process"
-
 // Sample placeholder program data for the humanitarian organization
 export const programs = [
   {
@@ -245,36 +242,36 @@ export const stats = [
 
 export const volunteerPositions = [
   {
-    id: "field-doctor",
-    title: "Field Physician",
+    id: "organization-member",
+    title: "Member of the organization",
     location: "Various",
     commitment: "3-6 months",
-    requirements: ["Clinical degree", "3+ years relevant experience", "Emergency care training preferred"],
-    description: "Provide direct patient care in our field hospitals and mobile clinics.",
+    requirements: ["A2 degree", "Fluency in multiple languages", "Strong interpersonal skills"],
+    description: "Contribute to our mission by assisting with community outreach, program support, and administrative tasks.",
   },
   {
-    id: "nurse",
-    title: "Registered Nurse",
+    id: "team-member",
+    title: "Member of the Team",
     location: "Various",
     commitment: "3-6 months",
-    requirements: ["RN license", "2+ years experience", "Trauma or ICU experience preferred"],
-    description: "Support healthcare teams with patient care, triage, and health education.",
+    requirements: ["A2 degree", "Fluency in multiple languages", "Driving license"],
+    description: "Support field operations, logistics, and transportation for our programs in remote areas.",
   },
   {
-    id: "logistics",
-    title: "Logistics Coordinator",
+    id: "community-action-volunteer",
+    title: "Community Action Volunteer",
     location: "Various",
-    commitment: "6-12 months",
-    requirements: ["Supply chain experience", "Strong organizational skills", "Crisis management experience"],
-    description: "Manage health supply chains and coordinate field operations.",
-  },
-  {
-    id: "translator",
-    title: "Health Services Translator",
-    location: "Remote/Field",
     commitment: "Flexible",
-    requirements: ["Fluency in multiple languages", "Health terminology knowledge", "Cultural sensitivity"],
-    description: "Bridge communication gaps between healthcare staff and patients.",
+    requirements: ["Willingness to help", "Teamwork", "Respect for the community"],
+    description: "Join our members in everyday activities, including community outreach, program events, and practical support for people in need.",
+  },
+  {
+    id: "everyday-program-support-volunteer",
+    title: "Everyday Program Support Volunteer",
+    location: "Various",
+    commitment: "Flexible",
+    requirements: ["Reliability", "Good communication", "Willingness to learn"],
+    description: "Work alongside our members in day-to-day activities, helping prepare and deliver programs and support the organization's community work.",
   },
 ]
 
