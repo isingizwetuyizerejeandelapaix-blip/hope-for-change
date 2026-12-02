@@ -25,7 +25,7 @@ const volunteerBenefits = [
   { icon: Heart, title: "Meaningful Work", description: "Directly save lives and improve health outcomes." },
 ]
 
-const WEB3FORMS_ACCESS_KEY = '6427b36f-0970-4fab-9fad-044355178af7'
+const WEB3FORMS_ACCESS_KEY = 'eff9a21e-c3ee-48ad-9263-940c8aff841e'
 
 export default function VolunteerPage() {
   const [formSubmitted, setFormSubmitted] = useState(false)
@@ -35,35 +35,31 @@ export default function VolunteerPage() {
   const [selectedExperience, setSelectedExperience] = useState('')
   const [selectedAvailability, setSelectedAvailability] = useState('')
   const positionsRef = useRef<HTMLDivElement>(null)
-  const formRef = useRef<HTMLFormElement>(null)
+  const formSectionRef = useRef<HTMLElement>(null)
   const positionsInView = useInView(positionsRef, { once: true, margin: "-100px" })
-  const formInView = useInView(formRef, { once: true, margin: "-100px" })
+  const formInView = useInView(formSectionRef, { once: true, margin: "-100px" })
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    const form = e.currentTarget
     setFormStatus('submitting')
     setErrorMessage(null)
 
-    if (!formRef.current) {
-      setFormStatus('error')
-      setErrorMessage('Form reference is unavailable.')
-      return
-    }
-
-    const formData = new FormData(formRef.current)
+    const formData = new FormData(form)
+    const applicantName = `${formData.get('firstName') ?? ''} ${formData.get('lastName') ?? ''}`.trim()
+    formData.append('name', applicantName)
     formData.append('access_key', WEB3FORMS_ACCESS_KEY)
     formData.append('subject', 'Volunteer Application Submission')
-    formData.append(
-      'from_name',
-      `${formData.get('firstName') ?? ''} ${formData.get('lastName') ?? ''}`.trim()
-    )
+    formData.append('from_name', applicantName)
     formData.append('redirect', '')
 
     const messageBody = [
+      `Name: ${applicantName}`,
       `Position of Interest: ${formData.get('position') ?? ''}`,
       `Current Profession: ${formData.get('profession') ?? ''}`,
       `Years of Experience: ${formData.get('experience') ?? ''}`,
       `Availability: ${formData.get('availability') ?? ''}`,
+      `Earliest Start Date: ${formData.get('startDate') ?? ''}`,
       `Current Location: ${formData.get('location') ?? ''}`,
       `Languages Spoken: ${formData.get('languages') ?? ''}`,
       `Phone: ${formData.get('phone') ?? ''}`,
@@ -84,7 +80,7 @@ export default function VolunteerPage() {
       if (response.ok && result.success) {
         setFormStatus('success')
         setFormSubmitted(true)
-        formRef.current.reset()
+        form.reset()
         setSelectedPosition('')
         setSelectedExperience('')
         setSelectedAvailability('')
@@ -92,7 +88,7 @@ export default function VolunteerPage() {
         setFormStatus('error')
         setErrorMessage(result.message || 'Unable to submit your application. Please try again.')
       }
-    } catch (error) {
+    } catch {
       setFormStatus('error')
       setErrorMessage('Network error. Please check your connection and try again.')
     }
@@ -292,7 +288,7 @@ export default function VolunteerPage() {
       </section>
 
       {/* Application Form */}
-      <section ref={formRef} id="apply" className="py-20 lg:py-28 bg-background">
+      <section ref={formSectionRef} id="apply" className="py-20 lg:py-28 bg-background">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mx-auto">
             <motion.div
@@ -331,7 +327,6 @@ export default function VolunteerPage() {
               </motion.div>
             ) : (
               <motion.form
-                ref={formRef}
                 initial={{ opacity: 0, y: 20 }}
                 animate={formInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ delay: 0.2 }}
